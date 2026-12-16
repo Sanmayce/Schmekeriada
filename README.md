@@ -361,20 +361,19 @@ Testfile: hits_100m_obfuscated_v1.tsv, 74,515,746,694 bytes; 100,000,000 lines; 
 +--------------------------------------------+-----------+-----------------|------------------+
 ```
 Note1:
-    
 Schmekerezada1 = Schmekeriada_fix_GCC_15.2.1_mmap_niftyTASK.elf
 Schmekerezada2 = Schmekeriada2_GCC_15.2.1.elf
 Schmekerezada3 = Schmekeriada2_simple_256buckets_GCC_15.2.1_mmap_mmap.elf
-Note2:
     
+Note2:
 The line that executes ClickHouse:
 ./clickhouse-common-static-26.10.30.10-amd64 local --max_threads 8 --query "SELECT line FROM file('"$1"', LineAsString) ORDER BY line FORMAT LineAsString" --progress> sorted1
-Note3:
     
+Note3:
 The line that executes GNU sort:
 sort --parallel=16 -T ./ -o
-Note4:
     
+Note4:
 SchmekerezadaIII is a gem - only 221 lines of C code.
     
 Enfun!   
