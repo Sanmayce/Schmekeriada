@@ -1,6 +1,9 @@
 # Schmekerezada - superfast Linux/Windows console tool to sort lines, internally
 Homepage: http://www.sanmayce.com/Schmekeriada/
 
+Also Quicksort 'Magnetica' visualized:
+https://youtu.be/uDLOYkWPVSY
+
 In the tar package there are full C sourcecode and the speed showdown logs between sort (GNU coreutils) 9.1 and Schmekerezada_(2023-Jul-10).
 In short, when sorting in-memory (i.e. not stressing virtual memory), 'Schmekerezada' is faster than 'sort'.
 
