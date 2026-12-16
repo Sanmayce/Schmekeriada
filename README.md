@@ -302,3 +302,77 @@ For those who wonder what is the fuss about, this function is the go-to when 64b
 Enfun!  
 2026-Mar-18,  
 Sanmayce
+
+    
+Benchmark 'Schmekeriada' - the sorting lines showdown, in performance mode as superuser with highest niceness...
+
+Testmachine: laptop Dell Precision 7560
+CPU: i7-11850H 8/16 Cores/Threads
+Caches (sum of all): L1d: 384 KiB (8 instances); 256 KiB (8 instances); 10 MiB (8 instances); 24 MiB (1 instance)
+RAM: DDR4 4x(32 GB); Form Factor: SODIMM; Rank: 2; Configured Memory Speed: 3200 MT/s
+OS: Linux Fedora 42
+
+Testfile: linux-7.3.8.tar, 1,720,279,040 bytes; 43,902,765 lines; longest line: 357,865
+```
++--------------------------------------------+--[sorted]-+-----------------|------------------+
+| Sorter                                     | Sort time | CPU utilization | Memory Footprint |
++--------------------------------------------+-----------+-----------------|------------------+
+| Schmekerezada2                             |      1.84 |            12.3 |     4,754,332 KB |
+| Schmekerezada3 (2-way)                     |      1.91 |            13.2 |     4,390,836 KB |
+| clickhouse-common-static-26.10.30.10-amd64 |      3.48 |             4.8 |     4,272,184 KB |
+| Schmekerezada1                             |      6.45 |             7.1 |     4,047,064 KB |
+| sort (GNU 9.6)                             |      7.91 |             5.2 |     8,540,632 KB |
++--------------------------------------------+-----------+-----------------|------------------+
+```
+Testfile: github.com_WorkingRobot_OodleUE_OodleUE-2026-06-04-1357.tar, 5,909,063,680 bytes; 33,250,816 lines; longest line: 753,649
+```
++--------------------------------------------+--[sorted]-+-----------------|------------------+
+| Sorter                                     | Sort time | CPU utilization | Memory Footprint |
++--------------------------------------------+-----------+-----------------|------------------+
+| Schmekerezada3 (2-way)                     |      2.59 |            14.3 |    12,322,488 KB |
+| Schmekerezada2                             |      3.10 |            11.4 |    12,589,348 KB |
+| clickhouse-common-static-26.10.30.10-amd64 |      6.75 |             4.1 |    12,366,860 KB |
+| sort (GNU 9.6)                             |     11.41 |             3.6 |    10,966,820 KB |
+| Schmekerezada1                             |     11.71 |             4.1 |    12,061,676 KB |
++--------------------------------------------+-----------+-----------------|------------------+
+```
+Testfile: grokipedia_scrape.ndjson, 68,813,997,308 bytes; 883,858 lines; longest line: 2,137,558
+```
++--------------------------------------------+--[sorted]-+-----------------|------------------+
+| Sorter                                     | Sort time | CPU utilization | Memory Footprint |
++--------------------------------------------+-----------+-----------------|------------------+
+| Schmekerezada3 (2-way)                     |     27.31 |             8.1 |   125,761,064 KB |
+| sort (GNU 9.6)                             |    103.43 |             0.4 |    67,311,924 KB |
+| Schmekerezada1                             |    103.81 |             0.9 |   100,225,432 KB |
+| Schmekerezada2                             |    108.69 |             2.2 |   125,673,020 KB |
+| clickhouse-common-static-26.10.30.10-amd64 |                          MEMORY_LIMIT_EXCEEDED |
++--------------------------------------------+-----------+-----------------|------------------+
+```
+Testfile: hits_100m_obfuscated_v1.tsv, 74,515,746,694 bytes; 100,000,000 lines; longest line: 13,281
+```
++--------------------------------------------+--[sorted]-+-----------------|------------------+
+| Sorter                                     | Sort time | CPU utilization | Memory Footprint |
++--------------------------------------------+-----------+-----------------|------------------+
+| Schmekerezada3 (2-way)                     |     38.05 |             8.1 |   125,742,180 KB |
+| clickhouse-common-static-26.10.30.10-amd64 |    111.10 |             2.6 |   127,471,184 KB |
+| Schmekerezada2                             |    114.88 |             4.2 |   125,920,356 KB |
+| Schmekerezada1                             |    153.94 |             2.2 |    95,879,936 KB |
+| sort (GNU 9.6)                             |    237.54 |             1.2 |    88,395,212 KB |
++--------------------------------------------+-----------+-----------------|------------------+
+```
+Note1:
+Schmekerezada1 = Schmekeriada_fix_GCC_15.2.1_mmap_niftyTASK.elf
+Schmekerezada2 = Schmekeriada2_GCC_15.2.1.elf
+Schmekerezada3 = Schmekeriada2_simple_256buckets_GCC_15.2.1_mmap_mmap.elf
+Note2:
+The line that executes ClickHouse:
+./clickhouse-common-static-26.10.30.10-amd64 local --max_threads 8 --query "SELECT line FROM file('"$1"', LineAsString) ORDER BY line FORMAT LineAsString" --progress> sorted1
+Note3:
+The line that executes GNU sort:
+sort --parallel=16 -T ./ -o
+Note4:
+SchmekerezadaIII is a gem - only 221 lines of C code.
+    
+Enfun!
+2026-Dec-16,
+KaZe
